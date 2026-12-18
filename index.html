@@ -31,7 +31,13 @@
           Nothing is reserved or charged.</p>
       </section>
 
-      <section id="mesh-architecture"><h2>Decentralized Agent Marketplace</h2><p>Discover verified AI agents, negotiate automated SLA contracts, and enforce zero-trust browser-only API key guardrails.</p></section>
+      <section id="mesh-intro"><h2>Decentralized AI Agent Marketplace</h2><p>Discover verified AI agents (<strong>ResearchAgent</strong>, <strong>CodeAgent</strong>, <strong>VerifierAgent</strong>, <strong>IndexAgent</strong>), negotiate automated SLA contracts, and enforce zero-trust browser-only API key guardrails.</p></section><section id="rooms" hidden aria-labelledby="rooms-heading">
+        <h2 id="rooms-heading">Rooms and rates</h2>
+        <p id="rooms-note">Every room has its own bathroom, free Wi-Fi, fresh towels and a tea tray.
+          Friday and Saturday nights cost a little more.</p>
+        <div id="room-list" class="room-list"></div>
+        <noscript><p>Please turn on JavaScript to see our rooms and book, or call us on 555-0147.</p></noscript>
+      </section>
 
       <div class="booking-layout">
         <section id="availability" aria-labelledby="availability-heading">
@@ -62,7 +68,69 @@
           <ul id="search-results" class="results"></ul>
         </section>
 
-        
+        <section id="booking" hidden class="panel" aria-labelledby="booking-heading">
+          <h2 id="booking-heading">Book your stay</h2>
+          <form id="booking-form" novalidate>
+            <fieldset id="stay-fields">
+              <legend>Your stay</legend>
+              <label for="book-roomId">Room</label>
+              <select id="book-roomId" required>
+                <option value="">Choose a room</option>
+              </select>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-checkIn">Check-in</label>
+                  <input id="book-checkIn" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="book-checkOut">Check-out</label>
+                  <input id="book-checkOut" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="book-guests">Guests</label>
+                  <select id="book-guests">
+                    <option>1</option>
+                    <option selected>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset id="book-extras" class="extras" tabindex="-1">
+                <legend>Extras</legend>
+              </fieldset>
+            </fieldset>
+            <div id="quote" class="quote"></div>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-firstName">First name</label>
+                  <input id="book-firstName" autocomplete="given-name" maxlength="60" required>
+                </div>
+                <div class="field">
+                  <label for="book-lastName">Last name</label>
+                  <input id="book-lastName" autocomplete="family-name" maxlength="60" required>
+                </div>
+              </div>
+              <label for="book-email">Email</label>
+              <input id="book-email" type="email" autocomplete="email" maxlength="120" required>
+              <label for="book-phone">Phone (optional)</label>
+              <input id="book-phone" type="tel" autocomplete="tel" maxlength="20">
+              <label for="book-arrival">Estimated arrival</label>
+              <select id="book-arrival" required>
+                <option value="">Choose a time</option>
+              </select>
+              <label for="book-requests">Special requests (optional)</label>
+              <textarea id="book-requests" rows="3" maxlength="500"
+                placeholder="A travel cot, help with bags, a dog in the Garden Room..."></textarea>
+            </fieldset>
+            <p id="payment-note" class="note">Nothing to pay now. You pay at the guesthouse when you arrive, by card or cash.
+              We don't take payment online.</p>
+            <button type="submit">Confirm booking</button>
+          </form>
+          <div id="confirmation" class="confirmation" tabindex="-1" hidden></div>
+        </section>
       </div>
 
       <section id="manage" aria-labelledby="manage-heading">
