@@ -260,6 +260,7 @@ export default function HomePage() {
           <div key={i} style={{ marginBottom: '4px' }}>{l}</div>
         ))}
       </div>
+    <section id="assistant" style={{marginTop:"24px",padding:"16px",border:"1px solid #334155",borderRadius:"8px"}}><p id="assistant-status" role="status">Connecting assistant...</p><div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="agents"></div><details><summary>AI model settings</summary><div data-ns-slot="settings"></div></details><div data-ns-slot="chat"></div></div><script type="module" src="/site.js"></script></section>
     </div>
   );
 }
