@@ -1,5 +1,3 @@
-import Script from 'next/script';
-
 export default function Home() {
   return (
     <main style={{ maxWidth: '900px', margin: '0 auto', padding: '24px', fontFamily: 'sans-serif', background: '#0f172a', color: '#f8fafc', minHeight: '100vh' }}>
@@ -18,7 +16,7 @@ export default function Home() {
           <div data-ns-slot="chat"></div>
         </div>
       </section>
-      <Script src="/site.js" type="module" strategy="afterInteractive" />
+      <script type="module" src="/site.js"></script>
     </main>
   );
 }
