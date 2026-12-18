@@ -1,9 +1,9 @@
-import { boot } from "./runtime/index.js";
+import { mountApp } from "./runtime/index.js";
 
 const siteBase = new URL("./", import.meta.url).href;
 const status = document.querySelector("#assistant-status");
 
-boot("#agent-app", {
+mountApp("#agent-app", {
   originUrl: siteBase,
   sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
 }).then(() => {
