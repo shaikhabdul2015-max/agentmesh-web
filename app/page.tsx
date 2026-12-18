@@ -1,14 +1,6 @@
-'use client';
-import { useEffect } from 'react';
+import Script from 'next/script';
 
 export default function Home() {
-  useEffect(() => {
-    const s = document.createElement('script');
-    s.type = 'module';
-    s.src = '/site.js';
-    document.body.appendChild(s);
-  }, []);
-
   return (
     <main style={{ maxWidth: '900px', margin: '0 auto', padding: '24px', fontFamily: 'sans-serif', background: '#0f172a', color: '#f8fafc', minHeight: '100vh' }}>
       <h1 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '8px' }}>AgentMesh Web</h1>
@@ -26,6 +18,7 @@ export default function Home() {
           <div data-ns-slot="chat"></div>
         </div>
       </section>
+      <Script src="/site.js" type="module" strategy="afterInteractive" />
     </main>
   );
 }
