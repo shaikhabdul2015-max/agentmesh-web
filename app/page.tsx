@@ -3,7 +3,13 @@ import { useEffect } from 'react';
 
 export default function Home() {
   useEffect(() => {
-    import(/* webpackIgnore: true */ '/site.js');
+    if (!document.getElementById('agent-site-script')) {
+      const s = document.createElement('script');
+      s.id = 'agent-site-script';
+      s.type = 'module';
+      s.src = '/site.js';
+      document.body.appendChild(s);
+    }
   }, []);
 
   return (
