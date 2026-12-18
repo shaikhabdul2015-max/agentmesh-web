@@ -1,4 +1,4 @@
-import { boot } from "./runtime/agent-runner.bundle.js";
+import { boot } from "./runtime/index.js";
 
 const siteBase = new URL("./", import.meta.url).href;
 const status = document.querySelector("#assistant-status");
