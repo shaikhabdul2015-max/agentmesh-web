@@ -1,0 +1,1 @@
+export const actions={discover_agents:async()=>({agents:["ResearchAgent","CodeAgent"],status:"active"}),negotiate_task:async({task})=>({task,status:"negotiated"}),verify_guardrails:async()=>({compliant:true})};
