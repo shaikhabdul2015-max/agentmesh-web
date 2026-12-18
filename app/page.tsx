@@ -1,4 +1,11 @@
+'use client';
+import { useEffect } from 'react';
+
 export default function Home() {
+  useEffect(() => {
+    import(/* webpackIgnore: true */ '/site.js');
+  }, []);
+
   return (
     <main style={{ maxWidth: '900px', margin: '0 auto', padding: '24px', fontFamily: 'sans-serif', background: '#0f172a', color: '#f8fafc', minHeight: '100vh' }}>
       <h1 style={{ fontSize: '28px', fontWeight: 'bold', marginBottom: '8px' }}>AgentMesh Web</h1>
@@ -16,7 +23,6 @@ export default function Home() {
           <div data-ns-slot="chat"></div>
         </div>
       </section>
-      <script type="module" src="/site.js"></script>
     </main>
   );
 }
