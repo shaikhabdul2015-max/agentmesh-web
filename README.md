@@ -1,3 +1,4 @@
+![AgentMesh Web Preview](./Screenshot_20261226_083856_Chrome.jpg)
 # AgentMesh Web — Open Agentic Web Node
 
 **AgentMesh Web** is a compliant Open Agentic Web application designed for decentralized AI agent capability discovery, task negotiation, and strict policy guardrails.
