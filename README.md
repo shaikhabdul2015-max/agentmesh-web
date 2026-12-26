@@ -3,7 +3,7 @@
 **AgentMesh Web** is a compliant Open Agentic Web application designed for decentralized AI agent capability discovery, task negotiation, and strict policy guardrails.
 
 * **Live Demo:** https://agentmesh-web-lime.vercel.app
-* **Demo Video:** https://youtu.be
+* **Demo Video:** https://youtu.be/ckm7kbUzJ5s
 * **Agent Manifest:** `/agent-manifest.json`
 * **Agent Network:** `/agentmesh.network.json`
 
