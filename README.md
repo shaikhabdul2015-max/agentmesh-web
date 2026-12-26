@@ -2,14 +2,17 @@
 
 **AgentMesh Web** is a compliant Open Agentic Web application designed for decentralized AI agent capability discovery, task negotiation, and strict policy guardrails.
 
-* **Live Demo:** https://agentmesh-web-lime.vercel.app
+* **Live Demo:** https://vercel.app
+* **Demo Video:** https://youtu.be
 * **Agent Manifest:** `/agent-manifest.json`
 * **Agent Network:** `/agentmesh.network.json`
 
 ## Key Capabilities
+
 * **`discover_agents`**: Lists active AI agents (`ResearchAgent`, `CodeAgent`, `VerifierAgent`) available in the mesh.
 * **`negotiate_task`**: Negotiates task execution terms and standard SLAs between agents.
 * **`verify_guardrails`**: Enforces strict sandbox policy compliance and visitor API key isolation (`api.otari.ai`).
 
 ## Conformance & Verification
+
 This deployment passes all Open Agentic Web Stage 1 conformance checks (`M1`–`M5`, `N1`–`N11`, `F1`, `R1`, and `P1`–`P6`) via `conformance/check_site.mjs`.
