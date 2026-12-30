@@ -17,3 +17,22 @@
 ## Conformance & Verification
 
 This deployment passes all Open Agentic Web Stage 1 conformance checks (`M1`–`M5`, `N1`–`N11`, `F1`, `R1`, and `P1`–`P6`) via `conformance/check_site.mjs`.
+## System Architecture
+
+```mermaid
+graph TD
+    User([User / Client Agent]) --> Web[AgentMesh Web Node]
+    
+    subgraph Protocol & Discovery Layer
+        Web -->|Reads| Manifest[agent-manifest.json]
+        Web -->|Connects| MCP[agent-mcp.json]
+        Web -->|Routes| Network[agentmesh.network.json]
+    end
+    
+    subgraph Execution & Guardrails
+        Network -->|Task Negotiation| Actions[site-actions.js]
+        Actions -->|Safety Check| Guardrails[policies.html]
+        Guardrails -->|Verified Output| Result([Sandbox-Verified Response])
+    end
+```
+
