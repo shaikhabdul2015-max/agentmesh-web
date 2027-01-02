@@ -30,7 +30,7 @@
         "discover_agents",
         "negotiate_task",
         "verify_guardrails",
-        "https://onrender.com"
+        "https://keepsake-table.onrender.com/keepsake_table"
       ]
     },
     {
@@ -85,6 +85,6 @@
     }
   ],
   "allowed_peers": [
-    "https://onrender.com"
+    "https://keepsake-table.onrender.com"
   ]
 }
