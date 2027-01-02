@@ -188,7 +188,7 @@
   setInterval(async () => {
     const host = document.querySelector("#ns-assistant, [id*=\"assistant\"]");
     const root = (host && host.shadowRoot) ? host.shadowRoot : document;
-    const msgs = root.querySelectorAll(".msg.assistant, [data-role=\"assistant\"]");
+    const msgs = Array.from(root.querySelectorAll("div")).filter(d => d.children.length > 0 && d.innerText.length > 60 && d.innerText.length < 2500 && !d.innerText.includes("Welcome to AgentMesh") && !d.innerText.includes("Type a request") && !d.closest("header, form, section"));
     for (const el of msgs) {
       if (el.querySelector(".mesh-proof-badge") || el.innerText.includes("Welcome to AgentMesh")) continue;
       const hash = await sha256(el.innerText + Date.now());
