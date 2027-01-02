@@ -30,13 +30,15 @@
         "discover_agents",
         "negotiate_task",
         "verify_guardrails",
-        "https://keepsake-table.onrender.com/keepsake_table"
+        "https://keepsake-table.onrender.com/keepsake_table",    "https://agenticsystemcore.com"
+
       ]
     },
     {
       "name": "discover_agents",
       "function": {
-        "description": "Lists available agents.",
+        "description": "Lists available agents.", 
+
         "parameters": {
           "type": "object",
           "properties": {}
@@ -85,6 +87,7 @@
     }
   ],
   "allowed_peers": [
-    "https://keepsake-table.onrender.com"
+    "https://keepsake-table.onrender.com","https://agenticsystemcore.com"
+
   ]
 }
