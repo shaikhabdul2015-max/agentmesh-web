@@ -439,7 +439,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <input id="ns-input" class="ns-input" placeholder="Type a request…" />
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;"><button type="button" style="font-size:11px;padding:4px 8px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;" onclick="const i=document.getElementById('ns-input');i.value='Split clock, rug, lamp. Ann: clock 60, rug 30, lamp 10. Ben: clock 50, rug 10, lamp 40.';i.focus();">⚖️ Try Keepsake Table</button><button type="button" style="font-size:11px;padding:4px 8px;border-radius:12px;border:1px solid #cbd5e1;background:#f8fafc;cursor:pointer;" onclick="const i=document.getElementById('ns-input');i.value='Ask Brief Desk for checkable passages on agentic web.';i.focus();">📑 Try Brief Desk</button></div><input id="ns-input" class="ns-input" placeholder="Type a request…" />
         <button id="ns-send" class="ns-send">Send</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
