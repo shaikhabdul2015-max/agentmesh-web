@@ -179,38 +179,5 @@
       <p id="phone-hours"><a href="policies.html">Guardrail Policies</a> · Mainnet Node Active 24/7</p>
     </footer>
   
-<script>
-(function() {
-  async function sha256(msg) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msg));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
-  }
-  function getAllRoots(root, list = [root]) {
-    for (const el of root.querySelectorAll("*")) {
-      if (el.shadowRoot) { list.push(el.shadowRoot); getAllRoots(el.shadowRoot, list); }
-    }
-    return list;
-  }
-  setInterval(async () => {
-    for (const root of getAllRoots(document)) {
-      const msgs = Array.from(root.querySelectorAll("div")).filter(d =>
-        d.children.length > 0 && d.innerText.length > 60 && d.innerText.length < 50000 &&
-        !d.innerText.includes("Welcome to AgentMesh") && !d.innerText.includes("Type a request") &&
-        !d.innerText.includes("Decentralized AI") && !d.closest("header, form, section") &&
-        !d.querySelector(".mesh-proof-badge") && !d.closest(".mesh-proof-badge")
-      );
-      for (const el of msgs) {
-        if (el.parentElement && el.parentElement.querySelector(":scope > .mesh-proof-badge")) continue;
-        const hash = await sha256(el.innerText + Date.now());
-        const badge = document.createElement("div");
-        badge.className = "mesh-proof-badge";
-        badge.style.cssText = "margin-top:8px;padding:6px 10px;border-radius:8px;font-size:11px;font-family:monospace;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;";
-        badge.innerHTML = "🛡️ Firewall: PASSED • 0 Injections | SHA-256 Proof: <b>0x" + hash + "</b>";
-        el.appendChild(badge);
-      }
-    }
-  }, 1500);
-})();
-</script>
 </body>
 </html>
