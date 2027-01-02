@@ -194,7 +194,7 @@
   setInterval(async () => {
     for (const root of getAllRoots(document)) {
       const msgs = Array.from(root.querySelectorAll("div")).filter(d =>
-        d.children.length > 0 && d.innerText.length > 60 && d.innerText.length < 2500 &&
+        d.children.length > 0 && d.innerText.length > 60 && d.innerText.length < 50000 &&
         !d.innerText.includes("Welcome to AgentMesh") && !d.innerText.includes("Type a request") &&
         !d.innerText.includes("Decentralized AI") && !d.closest("header, form, section") &&
         !d.querySelector(".mesh-proof-badge") && !d.closest(".mesh-proof-badge")
