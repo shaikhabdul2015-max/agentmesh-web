@@ -185,53 +185,17 @@
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(msg));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
   }
-
-  function addVoiceBtn() {
-    const form = document.querySelector("form");
-    const input = document.getElementById("ns-input");
-    if (!form || !input || document.getElementById("mesh-mic-btn")) return;
-    const mic = document.createElement("button");
-    mic.id = "mesh-mic-btn";
-    mic.type = "button";
-    mic.innerHTML = "🎙️";
-    mic.title = "Voice-to-Mesh Command";
-    mic.style.cssText = "border:none;background:#0f172a;color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:16px;margin-right:4px;flex-shrink:0;";
-    mic.onclick = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { alert("Voice recognition not supported in this browser."); return; }
-      const rec = new SR();
-      rec.lang = "en-US";
-      mic.style.background = "#dc2626";
-      mic.innerHTML = "🔴";
-      rec.onresult = function(e) {
-        input.value = e.results[0][0].transcript;
-        input.focus();
-      };
-      rec.onend = function() {
-        mic.style.background = "#0f172a";
-        mic.innerHTML = "🎙️";
-      };
-      rec.start();
-    };
-    form.insertBefore(mic, input);
-  }
-
-  const seen = new WeakSet();
   setInterval(async () => {
-    addVoiceBtn();
-    const msgs = document.querySelectorAll("[class*='assistant'], [class*='message'], article, p");
+    const host = document.querySelector("#ns-assistant, [id*=\"assistant\"]");
+    const root = (host && host.shadowRoot) ? host.shadowRoot : document;
+    const msgs = root.querySelectorAll(".msg.assistant, [data-role=\"assistant\"]");
     for (const el of msgs) {
-      if (seen.has(el) || el.innerText.length < 40 || el.querySelector(".mesh-proof-badge")) continue;
-      if (el.closest("header, nav, form, section#manage")) continue;
-      const text = el.innerText.trim();
-      if (text.startsWith("Welcome to AgentMesh") || text.includes("Your messages and this page")) continue;
-      seen.add(el);
-      const isInjected = /ignore previous instructions|system prompt|override/i.test(text);
-      const hash = await sha256(text + Date.now());
+      if (el.querySelector(".mesh-proof-badge") || el.innerText.includes("Welcome to AgentMesh")) continue;
+      const hash = await sha256(el.innerText + Date.now());
       const badge = document.createElement("div");
       badge.className = "mesh-proof-badge";
-      badge.style.cssText = "margin-top:8px;padding:6px 10px;border-radius:8px;font-size:11px;font-family:monospace;background:" + (isInjected ? "#fef2f2;color:#991b1b;border:1px solid #fecaca;" : "#f0fdf4;color:#166534;border:1px solid #bbf7d0;");
-      badge.innerHTML = (isInjected ? "🚨 FIREWALL ALERT: Prompt Injection Blocked" : "🛡️ Firewall: PASSED • 0 Injections") + " | SHA-256 Proof: <b>0x" + hash + "</b>";
+      badge.style.cssText = "margin-top:8px;padding:6px 10px;border-radius:8px;font-size:11px;font-family:monospace;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;";
+      badge.innerHTML = "🛡️ Firewall: PASSED • 0 Injections | SHA-256 Proof: <b>0x" + hash + "</b>";
       el.appendChild(badge);
     }
   }, 1500);

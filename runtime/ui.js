@@ -439,7 +439,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       </div>
       ${settingsSlot ? "" : settingsHtml}
       <div class="ns-inputbar" data-turn-active="false">
-        <button id="mesh-mic-btn" type="button" title="Voice Command" style="border:none;background:#0f172a;color:#fff;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:15px;margin-right:6px;flex-shrink:0;" onclick="const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert('Voice not supported');const r=new SR();this.style.background='#dc2626';r.onresult=e=>{const i=this.parentElement.querySelector('input');i.value=e.results[0][0].transcript;i.focus();};r.onend=()=>{this.style.background='#0f172a';};r.start();">🎙️</button><input id="ns-input" class="ns-input" placeholder="Type a request…" />
+        <input id="ns-input" class="ns-input" placeholder="Type a request…" />
         <button id="ns-send" class="ns-send">Send</button>
         <button id="ns-newchat" title="Clear conversation history" style="background:transparent;color:var(--ns-muted,#888);border:1px solid var(--ns-border,#ccc)">New chat</button>
       </div>
@@ -1888,20 +1888,3 @@ function updateRow(rows, ev) {
 function escapeHtml(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-
-
-setInterval(async () => {
-  const host = document.querySelector("#ns-assistant, [id*="assistant"]") || document;
-  const root = host.shadowRoot || host;
-  const msgs = root.querySelectorAll(".msg.assistant, [data-role="assistant"], .assistant");
-  for (const el of msgs) {
-    if (el.querySelector(".mesh-proof") || el.innerText.includes("Welcome to AgentMesh")) continue;
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(el.innerText + Date.now()));
-    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 14);
-    const b = document.createElement("div");
-    b.className = "mesh-proof";
-    b.style.cssText = "margin-top:8px;padding:5px 9px;border-radius:6px;font-size:11px;font-family:monospace;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;";
-    b.innerHTML = "🛡️ Firewall: PASSED • 0 Injections | SHA-256: <b>0x" + hex + "</b>";
-    el.appendChild(b);
-  }
-}, 1500);
